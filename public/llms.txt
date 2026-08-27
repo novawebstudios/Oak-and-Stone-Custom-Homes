@@ -1,0 +1,22 @@
+# Application Architecture & Technical Reference
+
+> Production-ready web application built with Vite, React, TypeScript, Tailwind CSS, and optimized media delivery pipelines.
+
+## Technology Stack
+- **Frontend Framework:** React 18+ (TypeScript)
+- **Bundler:** Vite
+- **Styling:** Tailwind CSS & PostCSS
+- **Iconography:** lucide-react
+- **Media Pipeline:** Automated build-time compression (vite-plugin-image-optimizer) & Cloudflare R2 delivery
+
+## Media Delivery Rules
+- Above-the-fold images: `loading="eager"` with `fetchpriority="high"`.
+- Below-the-fold images: `loading="lazy"` with `decoding="async"` and explicit dimensions/aspect ratios.
+- Video: Hosted on Cloudflare R2 custom domain using `autoPlay`, `loop`, `muted`, `playsInline`, and `preload="metadata"`.
+
+## Key Files & Entry Points
+- `index.html` - Root HTML template referencing `/src/main.tsx`
+- `src/main.tsx` - React application root mount point
+- `src/App.tsx` - Core container component
+- `src/pages/Home.tsx` - Blank hero section with black background and media delivery integration
+- `vite.config.ts` - Vite build & plugin configuration

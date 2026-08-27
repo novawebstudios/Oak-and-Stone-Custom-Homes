@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-white antialiased selection:bg-[#c59b27] selection:text-black;
+  }
+}
+
+/* Explicit high-visibility Gold Button Utilities */
+.btn-gold {
+  background-color: #c59b27 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.btn-gold:hover {
+  background-color: #e5b32e !important;
+}
